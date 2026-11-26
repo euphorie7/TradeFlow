@@ -3,7 +3,6 @@ package com.euphorie.security;
 import java.io.IOException;
 import java.time.Duration;
 import com.euphorie.user.service.UserService;
-import com.euphorie.jwt.service.JwtService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.dao.DataAccessException;
@@ -18,16 +17,18 @@ import org.springframework.security.web.authentication.AuthenticationSuccessHand
 import org.springframework.security.oauth2.core.user.OAuth2User;
 
 import com.euphorie.user.dto.UserResponseDto;
+import com.euphorie.user.mapper.UserMapper;
+import com.euphorie.jwt_commun.service.JwtEncoderService;
 
-import com.euphorie.jwt.service.JwtService;
 
 @Component
 @RequiredArgsConstructor
 public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
-
-    private final UserService userService;
-    private final JwtService jwtService;
-
+        
+        private final UserService userService;
+        private final JwtEncoderService jwtEncoderService;
+        private final UserMapper userMapper;
+  
     @Override
     public void onAuthenticationSuccess(
             HttpServletRequest request,
@@ -56,7 +57,7 @@ public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
 
         // 3. Générer le JWT TradeFlow
         // Adapte cette ligne à la signature de ton JwtService
-        String token = jwtService.generateToken(user);
+        String token = jwtEncoderService.generateToken(userMapper.toJwtPayloadDto(user));
 
         ResponseCookie cookie = ResponseCookie.from("access_token", token)
                 .httpOnly(true)

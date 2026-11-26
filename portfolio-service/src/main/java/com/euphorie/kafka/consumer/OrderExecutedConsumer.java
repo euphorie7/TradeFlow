@@ -38,7 +38,6 @@ public class OrderExecutedConsumer {
                 event.getPrice()
             );
         }
-
     }
 
 }

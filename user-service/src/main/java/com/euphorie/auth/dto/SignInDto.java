@@ -9,12 +9,12 @@ import jakarta.validation.constraints.Size;
 @Data
 public class SignInDto {
 
-    @NotBlank
+    @NotBlank(message = "Le mot de passe est obligatoire")
     @Email
     private String email;
 
-    @NotBlank
-    @Size(min = 8)
+    @NotBlank(message = "Le mot de passe est obligatoire")
+    @Size(min = 8, message = "Le mot de passe doit contenir au moins 8 caractères")
     private String password;
 
 }

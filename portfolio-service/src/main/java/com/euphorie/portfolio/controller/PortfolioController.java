@@ -24,14 +24,14 @@ public class PortfolioController {
     @PostMapping
     public PortfolioResponseDto create(
         @Valid @RequestBody CreatePortfolioDto dto,
-        @AuthenticationPrincipal(expression = "claims['id']") Long id
+        @AuthenticationPrincipal(expression = "subject") Long id
     ) {
         return portfolioService.create(dto, id);
     }
 
     @GetMapping
     public List<PortfolioResponseDto> findMyPortfolios(
-            @AuthenticationPrincipal(expression = "claims['id']")
+            @AuthenticationPrincipal(expression = "subject")
             Long userId) {
 
         return portfolioService.findByUserId(userId);
@@ -40,7 +40,7 @@ public class PortfolioController {
     @GetMapping("/{id}")
     public PortfolioResponseDto findById(
             @PathVariable Long id,
-            @AuthenticationPrincipal(expression = "claims['id']")
+            @AuthenticationPrincipal(expression = "subject")
             Long userId) {
 
         return portfolioService.findById(id, userId);

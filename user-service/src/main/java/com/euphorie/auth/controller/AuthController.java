@@ -75,4 +75,21 @@ public class AuthController {
             .header(HttpHeaders.SET_COOKIE, cookie.toString())
             .build();
     }
+
+    // POST /auth/logout
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout() {
+
+        ResponseCookie cookie = ResponseCookie.from("access_token", "")
+            .httpOnly(true)
+            .secure(false)
+            .sameSite("Lax")
+            .path("/")
+            .maxAge(0)
+            .build();
+
+        return ResponseEntity.ok()
+            .header(HttpHeaders.SET_COOKIE, cookie.toString())
+            .build();
+    }
 }

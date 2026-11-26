@@ -8,7 +8,9 @@ import com.euphorie.user.entity.User;
 import com.euphorie.user.mapper.UserMapper;
 import com.euphorie.user.dto.CreateUserDto;
 import com.euphorie.auth.dto.SignUpDto;
-import com.euphorie.jwt.service.JwtService;
+
+
+import com.euphorie.jwt_commun.service.JwtEncoderService;
 import com.euphorie.auth.dto.SignInDto;
 
 
@@ -16,7 +18,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.authentication.BadCredentialsException;
 
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.web.server.ResponseStatusException;
 
 
@@ -27,18 +28,18 @@ import org.springframework.web.server.ResponseStatusException;
 public class AuthService {
 
     private final UserService userService;
-    private final JwtService jwtService;
+    private final JwtEncoderService jwtEncoderService;
     private final PasswordEncoder passwordEncoder;
     private final UserMapper userMapper;
 
     public AuthService(
             UserService userService,
-            JwtService jwtService,
+            JwtEncoderService jwtEncoderService,
             PasswordEncoder passwordEncoder,
             UserMapper userMapper
     ) {
         this.userService = userService;
-        this.jwtService = jwtService;
+        this.jwtEncoderService = jwtEncoderService;
         this.passwordEncoder = passwordEncoder;
         this.userMapper = userMapper;
     }
@@ -75,7 +76,9 @@ public class AuthService {
             throw new BadCredentialsException("Identifiants invalides");
         }
 
-        String token = jwtService.generateToken(userMapper.toDto(user));
+        String token = jwtEncoderService.generateToken(userMapper.toJwtPayloadDto(
+            userMapper.toDto(user)
+        ));
 
         return token;
     }

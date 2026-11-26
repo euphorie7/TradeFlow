@@ -13,16 +13,11 @@ import jakarta.servlet.http.Cookie;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.Map;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
+
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 
-import org.springframework.security.oauth2.client.web.AuthorizationRequestRepository;
-import org.springframework.security.oauth2.core.endpoint.OAuth2AuthorizationRequest;
-
-import org.springframework.stereotype.Component;
 
 
 // repository ? -> composant qui permet de stocker , modifier ou supprimer des donnees
