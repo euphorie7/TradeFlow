@@ -25,32 +25,32 @@ public class CuckooTradeClient {
                         .build();
     }
 
-    @PostConstruct
-    public void connect() {
-        webClient.get()
-                .uri("/api/v1/stream?symbols=AAPL,MSFT,NVDA&clock=demo")
-                .accept(MediaType.TEXT_EVENT_STREAM)
-                .retrieve()
-                .bodyToFlux(
-                    new org.springframework.core.ParameterizedTypeReference<
-                        ServerSentEvent<String>>() {}
-                )
-                .filter(event -> "tick".equals(event.event()))
-                .map(event -> event.data())
-                       // Reconnexion après une fermeture normale
-                .repeatWhen(repeat -> repeat.delayElements(Duration.ofSeconds(5)))
+    //@PostConstruct
+    // public void connect() {
+    //     webClient.get()
+    //             .uri("/api/v1/stream?symbols=AAPL,MSFT,NVDA&clock=demo")
+    //             .accept(MediaType.TEXT_EVENT_STREAM)
+    //             .retrieve()
+    //             .bodyToFlux(
+    //                 new org.springframework.core.ParameterizedTypeReference<
+    //                     ServerSentEvent<String>>() {}
+    //             )
+    //             .filter(event -> "tick".equals(event.event()))
+    //             .map(event -> event.data())
+    //                    // Reconnexion après une fermeture normale
+    //             .repeatWhen(repeat -> repeat.delayElements(Duration.ofSeconds(5)))
 
-                // Reconnexion après une erreur
-                .retryWhen(
-                    Retry.backoff(Long.MAX_VALUE, Duration.ofSeconds(5))
-                        .maxBackoff(Duration.ofMinutes(1))
-                )
-                .subscribe(
-                    data -> System.out.println("Prix reçu : " + data),
-                    error -> System.err.println("Erreur SSE : " + error)
-                );
+    //             // Reconnexion après une erreur
+    //             .retryWhen(
+    //                 Retry.backoff(Long.MAX_VALUE, Duration.ofSeconds(5))
+    //                     .maxBackoff(Duration.ofMinutes(1))
+    //             )
+    //             .subscribe(
+    //                 data -> System.out.println("Prix reçu : " + data),
+    //                 error -> System.err.println("Erreur SSE : " + error)
+    //             );
 
-    }
+    // }
 
 
 

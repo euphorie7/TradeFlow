@@ -6,7 +6,6 @@ import org.springframework.context.annotation.Import;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.cors.CorsConfiguration;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;  // object of configuration
@@ -20,7 +19,7 @@ import com.euphorie.jwt_commun.ServletAuthenticationEntryPoint;
 import com.euphorie.jwt_commun.config.JwtDecoderConfig;
 import com.euphorie.jwt_commun.config.JwtEncoderConfig;
 import com.euphorie.jwt_commun.filters.JwtServletAuthenticationFilter;
-
+import jakarta.servlet.DispatcherType;
 
 @Configuration
 @EnableMethodSecurity
@@ -62,11 +61,13 @@ public class SecurityConfig {
                     .authenticationEntryPoint(authenticationEntryPoint)
                 )
                 .authorizeHttpRequests(config -> config 
+                    .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll() // /error en interne 
+        
                     .requestMatchers("/auth/**",
                                     "/oauth2/**",
                                     "/login/oauth2/**",
                                     "/swagger-ui/**",
-                                    "/api-docs/**",
+                                    "/api-docs/**",// /error c'est interne et externe
                                     "/actuator/**")
                                     .permitAll()
                     .anyRequest().denyAll()

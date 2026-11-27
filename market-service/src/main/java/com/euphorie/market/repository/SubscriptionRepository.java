@@ -14,10 +14,10 @@ public interface SubscriptionRepository
         extends JpaRepository<Subscription, Long> {
             // N+1 problem ! 
     @Query("""
-        SELECT sym
-        FROM subsription sub 
-        JOIN FETCH sub.symbol sym
-        WHERE userId = :userId
+        SELECT sub
+        FROM Subscription sub
+        JOIN FETCH sub.symbol
+        WHERE sub.userId = :userId
     """)
     List<Subscription> findSubsByUserId(@Param("userId") Long userId);
 
@@ -28,7 +28,7 @@ public interface SubscriptionRepository
         AND sub.symbol.symbolName IN :symbolNames 
     """)
     void deleteSubscriptions(
-        @Param("useId") Long userId,
+        @Param("userId") Long userId,
         @Param("symbolNames") Set<String > symbolNames 
     );
 

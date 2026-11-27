@@ -2,7 +2,6 @@ package com.euphorie.market.service;
 
 import com.euphorie.market.Mapper.MarketMapper;
 import com.euphorie.market.entity.Subscription;
-import com.euphorie.market.entity.Symbol;
 import com.euphorie.market.model.Asset;
 import com.euphorie.market.repository.SymbolRepository;
 
@@ -13,13 +12,13 @@ import com.euphorie.market.dto.SymbolResponseDto;
 import com.euphorie.market.dto.SubscriptionSymbolResponseDto;
 import org.springframework.stereotype.Service;
 
-import java.math.BigDecimal;
+
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
+
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.stream.Collector;
+
+
 import java.util.stream.Collectors;
 
 @Service
@@ -90,27 +89,5 @@ public  class MarketService {
     }
 
 
-
-     private final List<Asset> assets = List.of(
-        new Asset("AAPL", "Apple"),
-        new Asset("MSFT", "Microsoft"),
-        new Asset("NVDA", "NVIDIA"),
-        new Asset("AMZN", "Amazon"),
-        new Asset("TSLA", "Tesla")
-    );
-
-    private final Map<String, BigDecimal> prices =
-        new ConcurrentHashMap<>();
-
-    public void updatePrice(String symbol, BigDecimal price) {
-        prices.put(symbol, price);
-    }
-
-    public BigDecimal getPrice(String symbol) {
-        return prices.get(symbol);
-    }
-
-    public List<Asset> getAssets() {
-        return assets;
-    }
+  
 }

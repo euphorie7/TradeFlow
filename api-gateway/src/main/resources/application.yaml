@@ -15,5 +15,10 @@ spring:
               predicates:
                 - Path=/auth/**,/oauth2/**,/login/oauth2/**
 
+            - id: market-service
+              uri: http://localhost:3400
+              predicates:
+                - Path=/markets/**
+
 jwt:
   secret: "je-suis-sence-ecrire-une-bonne-cle-secrete-dau-moin-32-caracteres"
