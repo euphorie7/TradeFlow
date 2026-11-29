@@ -4,8 +4,10 @@ import com.euphorie.market.Mapper.MarketMapper;
 import com.euphorie.market.entity.Subscription;
 import com.euphorie.market.model.Asset;
 import com.euphorie.market.repository.SymbolRepository;
+import com.euphorie.market.seed.SymbolName;
 
 import jakarta.transaction.Transactional;
+import reactor.core.publisher.Flux;
 
 import com.euphorie.market.repository.SubscriptionRepository;
 import com.euphorie.market.dto.SymbolResponseDto;
@@ -18,25 +20,32 @@ import java.util.List;
 
 import java.util.Set;
 
-
+import com.euphorie.market.client.CuckooTradeClient;
+import com.euphorie.market.client.event.MarketEvent;
 import java.util.stream.Collectors;
 
 @Service
 public  class MarketService {
 
-    private SymbolRepository symbolRepository;
-    private SubscriptionRepository subscriptionRepository;
-    private MarketMapper marketMapper;
+    private final SymbolRepository symbolRepository;
+    private final SubscriptionRepository subscriptionRepository;
+    private final MarketMapper marketMapper;
+    private final CuckooTradeClient client;
 
     public MarketService (SymbolRepository symbolRepository,
                           SubscriptionRepository subscruptionRepository,
-                          MarketMapper marketMapper
+                          MarketMapper marketMapper,
+                          CuckooTradeClient cuckooclient
     ) {
         this.symbolRepository = symbolRepository;
         this.subscriptionRepository=subscruptionRepository;
         this.marketMapper = marketMapper;
+        this.client = cuckooclient;
     }
 
+    public Flux<MarketEvent> getFluxBySymbolName(SymbolName symbolName) {
+        return client.getFluxBySymbolName(symbolName);
+    }
     
     public List<SymbolResponseDto> getAllSymbols() {
         return this.symbolRepository.findAll()
