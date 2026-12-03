@@ -11,6 +11,8 @@ import reactor.core.publisher.Flux;
 
 import com.euphorie.market.repository.SubscriptionRepository;
 import com.euphorie.market.dto.SymbolResponseDto;
+import com.euphorie.market.dto.CuckooBarDto;
+import com.euphorie.market.dto.CuckooHistoryResponseDto;
 import com.euphorie.market.dto.SubscriptionSymbolResponseDto;
 import org.springframework.stereotype.Service;
 
@@ -45,6 +47,10 @@ public  class MarketService {
 
     public Flux<MarketEvent> getFluxBySymbolName(SymbolName symbolName) {
         return client.getFluxBySymbolName(symbolName);
+    }
+
+    public List<CuckooBarDto> getHistory(SymbolName symbolName , Long timestamp) {
+        return client.getHistoryBySymbolNameAndTimeStamp(symbolName , timestamp);
     }
     
     public List<SymbolResponseDto> getAllSymbols() {
